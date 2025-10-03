@@ -175,7 +175,10 @@ lazy val examples = project
   .settings(rootSettings, macroSettings)
   .settings(
     moduleName := "cats-tagless-examples",
-    libraryDependencies += "org.typelevel" %%% "cats-free" % catsVersion
+    libraryDependencies ++= Seq(
+      "org.typelevel" %%% "cats-free" % catsVersion,
+      "org.typelevel" %%% "cats-effect" % "3.6.3"
+    )
   )
 
 /** Docs - Generates and publishes the scaladoc API documents and the project web site. */
